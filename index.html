@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematický trenažér</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #1E293B;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .app-box {
+            background: #FFFFFF;
+            color: #1E293B;
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .priklad {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #0EA5E9;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            border: 2px solid #CBD5E1;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        button {
+            background: #0EA5E9;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 88%;
+        }
+        button:hover { background: #0284C7; }
+        #vysledek {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-box">
+        <h2>Trénink násobilky</h2>
+        <div class="priklad" id="priklad-text">...</div>
+        <input type="number" id="odpoved" placeholder="Tvůj výsledek">
+        <button onclick="zkontroluj()">Zkontrolovat</button>
+        <div id="vysledek"></div>
+    </div>
+
+    <script>
+        let a, b;
+
+        // Funkce, která vymyslí nový příklad
+        function novyPriklad() {
+            a = Math.floor(Math.random() * 10) + 1;
+            b = Math.floor(Math.random() * 10) + 1;
+            document.getElementById("priklad-text").innerText = a + " × " + b;
+            document.getElementById("odpoved").value = "";
+        }
+
+        // Funkce, která zkontroluje odpověď po kliknutí
+        function zkontroluj() {
+            let uzivatel = Number(document.getElementById("odpoved").value);
+            let zprava = document.getElementById("vysledek");
+
+            if (uzivatel === a * b) {
+                zprava.style.color = "green";
+                zprava.innerText = "Správně! Další příklad...";
+                setTimeout(() => {
+                    zprava.innerText = "";
+                    novyPriklad();
+                }, 1000);
+            } else {
+                zprava.style.color = "red";
+                zprava.innerText = "Zkus to znovu!";
+            }
+        }
+
+        // Spustí první příklad hned po otevření aplikace
+        novyPriklad();
+    </script>
+
+</body>
+</html>
